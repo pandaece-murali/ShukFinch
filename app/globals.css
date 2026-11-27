@@ -189,7 +189,11 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 14px 32px -4px rgba(13, 71, 161, 0.58);
 }
 
-.sec { padding: 92px 0; }
+.sec {
+  padding: 92px 0;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
+}
 .lead { color: var(--mute); font-size: 18px; max-width: 560px; line-height: 1.6; }
 
 /* Top bar */
@@ -256,6 +260,200 @@ nav .w {
 
 .logo span { color: var(--green); }
 .logo i { font-style: normal; color: var(--sky); }
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.logo-brand {
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.logo-sub {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+footer .logo-brand {
+  color: #fff;
+}
+
+footer .logo-sub {
+  color: #9cb1ce;
+}
+
+/* Live Stock Rates Ticker */
+.stock-ticker-wrapper {
+  background: linear-gradient(90deg, #051326 0%, #0A1D37 50%, #071930 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  color: #E2E8F0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  font-size: 13px;
+  z-index: 40;
+  contain: layout paint;
+}
+
+.stock-ticker-badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 16px;
+  height: 100%;
+  background: rgba(10, 29, 55, 0.98);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  z-index: 3;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.3);
+}
+
+.stock-ticker-badge .badge-extra {
+  opacity: 0.65;
+  font-weight: 500;
+  font-size: 10px;
+}
+
+.stock-ticker-badge .pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.9); opacity: 0.8; box-shadow: 0 0 2px var(--green); }
+  50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 10px #00DB38; }
+  100% { transform: scale(0.9); opacity: 0.8; box-shadow: 0 0 2px var(--green); }
+}
+
+.stock-ticker-track-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
+}
+
+.stock-ticker-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: stockTickerScroll 45s linear infinite;
+  will-change: transform;
+}
+
+.stock-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes stockTickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.stock-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  height: 38px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+  transition: background 0.2s ease;
+}
+
+.stock-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.stock-item-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #CBD5E1;
+  letter-spacing: 0.04em;
+}
+
+.stock-item-symbol {
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.01em;
+}
+
+.stock-item-price {
+  font-weight: 600;
+  color: #F1F5F9;
+}
+
+.stock-item-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+  font-size: 11.5px;
+}
+
+.stock-item-arrow {
+  font-size: 9px;
+}
+
+.stock-item-change.up {
+  color: #00E676;
+}
+
+.stock-item-change.down {
+  color: #FF5252;
+}
+
+.stock-item.flash-up {
+  animation: flashGreen 1s ease-out;
+}
+
+.stock-item.flash-down {
+  animation: flashRed 1s ease-out;
+}
+
+@keyframes flashGreen {
+  0% { background: rgba(0, 230, 118, 0.28); }
+  100% { background: transparent; }
+}
+
+@keyframes flashRed {
+  0% { background: rgba(255, 82, 82, 0.28); }
+  100% { background: transparent; }
+}
 
 .menu {
   display: flex;
@@ -1151,7 +1349,14 @@ nav .btn { padding: 11px 22px; }
 .cta .b2 { color: #fff; }
 
 /* Footer */
-footer { background: var(--navy); color: #B7C6DE; font-size: 14px; margin-top: 88px; }
+footer {
+  background: var(--navy);
+  color: #B7C6DE;
+  font-size: 14px;
+  margin-top: 88px;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 400px;
+}
 .fg { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; padding: 56px 0 36px; }
 footer h4 { color: #fff; margin: 0 0 12px; font-size: 15px; }
 footer a { display: block; margin-bottom: 8px; transition: color 0.18s ease; }
@@ -1383,11 +1588,14 @@ footer .logo { color: #fff; margin-bottom: 12px; }
   position: fixed;
   top: 0;
   left: 0;
+  right: 0;
   height: 3.5px;
   background: linear-gradient(90deg, #1976FF 0%, #00C833 100%);
   z-index: 9999;
   box-shadow: 0 0 10px rgba(0, 200, 51, 0.6);
-  transition: width 0.1s cubic-bezier(0.1, 0.9, 0.2, 1);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  will-change: transform;
   pointer-events: none;
 }
 
@@ -1499,6 +1707,8 @@ nav.scrolled .w {
   /* Navbar */
   nav .w { height: 64px; gap: 14px; }
   .logo { font-size: 22px; }
+  .logo-brand { font-size: 20px; }
+  .logo-sub { font-size: 7.2px; letter-spacing: 0.05em; }
   .logo img { height: 38px; }
   nav .login, .desktop-cta { display: none !important; }
   .mob-cta {
@@ -1777,6 +1987,8 @@ nav.scrolled .w {
   .w { padding: 0 12px; }
   nav .w { height: 60px; gap: 8px; }
   .logo { font-size: 19px; gap: 6px; }
+  .logo-brand { font-size: 17px; }
+  .logo-sub { font-size: 6.2px; letter-spacing: 0.02em; }
   .logo img { height: 32px; width: 32px; }
   .mob-cta { font-size: 11.5px !important; padding: 6px 9px !important; }
   .burger { padding: 5px 9px; font-size: 18px; }

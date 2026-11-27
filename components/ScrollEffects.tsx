@@ -1,10 +1,10 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 export function ScrollEffects() {
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -15,9 +15,16 @@ export function ScrollEffects() {
         window.requestAnimationFrame(() => {
           const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
           const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-          const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-          setScrollProgress(scrolled);
-          setShowScrollTop(winScroll > 360);
+          const progress = height > 0 ? winScroll / height : 0;
+
+          // Directly update GPU transform without triggering React re-renders
+          if (progressBarRef.current) {
+            progressBarRef.current.style.transform = `scaleX(${progress})`;
+          }
+
+          // Only trigger state change when threshold is crossed
+          const shouldShowTop = winScroll > 360;
+          setShowScrollTop((prev) => (prev !== shouldShowTop ? shouldShowTop : prev));
 
           const navEl = document.querySelector('nav');
           if (navEl) {
@@ -58,13 +65,11 @@ export function ScrollEffects() {
       }
     );
 
-    // Select content blocks and elements to reveal on scroll
     const targets = document.querySelectorAll(
       '.sec, .blk, .card, .step, .tc, .phone, .cta, .faq details, .chk li, .ci div, .strip div.i, .fcard'
     );
 
     targets.forEach((el) => {
-      // If element is already in the viewport on initial load, show immediately
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight - 50) {
         el.classList.add('reveal', 'is-visible');
@@ -85,10 +90,10 @@ export function ScrollEffects() {
 
   return (
     <>
-      {/* Top glowing scroll progress bar */}
+      {/* Top GPU-accelerated scroll progress bar */}
       <div
+        ref={progressBarRef}
         className="scroll-progress-bar"
-        style={{ width: `${scrollProgress}%` }}
         aria-hidden="true"
       />
 

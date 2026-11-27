@@ -6,7 +6,14 @@ export function Footer() {
     <footer><div className="w">
       <div className="fg">
         <div>
-          <div className="logo">{/* eslint-disable-next-line @next/next/no-img-element */}<img alt="" src="/logo-mark.png" height={46} /><div>Shuk<i>Finch</i></div></div>
+          <div className="logo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt="Shukfinch Logo" src="/logo-mark.png" height={46} width={46} loading="lazy" decoding="async" />
+            <div className="logo-text">
+              <div className="logo-brand">Shuk<i>Finch</i></div>
+              <div className="logo-sub">M.D.SHUKLA SHARE &amp; SECURITIES</div>
+            </div>
+          </div>
           <p>.PROSPERITY IN MOTION.</p>
           <p style={{ marginTop: 12 }}>{SITE.address}</p>
         </div>

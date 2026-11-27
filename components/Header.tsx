@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useRef } from 'react';
 import { NAV, SITE } from '@/lib/site';
+import { StockTicker } from '@/components/StockTicker';
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -53,8 +54,11 @@ export function Header() {
         <div className="w">
           <Link className="logo" href="/" onClick={() => setOpen(false)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img alt="Shukfinch Logo" src="/logo-mark.png" height={46} width={46} />
-            <div>Shuk<i>Finch</i></div>
+            <img alt="Shukfinch Logo" src="/logo-mark.png" height={46} width={46} fetchPriority="high" />
+            <div className="logo-text">
+              <div className="logo-brand">Shuk<i>Finch</i></div>
+              <div className="logo-sub">M.D.SHUKLA SHARE &amp; SECURITIES</div>
+            </div>
           </Link>
 
           <div className={'menu' + (open ? ' open' : '')} id="menu">
@@ -141,6 +145,7 @@ export function Header() {
           </button>
         </div>
       </nav>
+      <StockTicker />
     </>
   );
 }
