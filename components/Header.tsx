@@ -57,7 +57,8 @@ export function Header() {
             <img alt="Shukfinch Logo" src="/logo-mark.png" height={46} width={46} fetchPriority="high" />
             <div className="logo-text">
               <div className="logo-brand">Shuk<i>Finch</i></div>
-              <div className="logo-sub">M.D.SHUKLA SHARE &amp; SECURITIES</div>
+              <div className="logo-sub"><p>.PROSPERITY IN MOTION.</p></div>
+              <div className="logo-sub">M.D.SHUKLA SHARE &amp; SECURITIES Pvt. Ltd.</div>
             </div>
           </Link>
 
