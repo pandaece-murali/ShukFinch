@@ -11,11 +11,11 @@ export function Footer() {
             <img alt="Shukfinch Logo" src="/logo-mark.png" height={46} width={46} loading="lazy" decoding="async" />
             <div className="logo-text">
               <div className="logo-brand">Shuk<i>Finch</i></div>
-                <p>.PROSPERITY IN MOTION.</p>
+              <p className="logo-sub">.PROSPERITY IN MOTION.</p>
               <div className="logo-sub">M.D.SHUKLA SHARE &amp; SECURITIES Pvt. Ltd.</div>
             </div>
           </div>
-        
+
           <p style={{ marginTop: 12 }}>{SITE.address}</p>
         </div>
         <div><h4>Services</h4><Link href="/equity">Equity</Link><Link href="/ipos">IPOs</Link><Link href="/etfs">ETFs</Link><Link href="/demat-trading-account">Demat &amp; Trading Account</Link><Link href="/research">Research</Link></div>
