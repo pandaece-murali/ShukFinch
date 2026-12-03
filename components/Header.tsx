@@ -3,13 +3,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useRef } from 'react';
 import { NAV, SITE } from '@/lib/site';
-import { StockTicker } from '@/components/StockTicker';
-
 export function Header() {
   const [open, setOpen] = useState(false);
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const path = usePathname();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -57,7 +60,7 @@ export function Header() {
             <img alt="Shukfinch Logo" src="/logo-mark.png" height={46} width={46} fetchPriority="high" />
             <div className="logo-text">
               <div className="logo-brand">Shuk<i>Finch</i></div>
-              <div className="logo-sub"><p>.PROSPERITY IN MOTION.</p></div>
+              <div className="logo-sub">.PROSPERITY IN MOTION.</div>
               <div className="logo-sub">M.D.SHUKLA SHARE &amp; SECURITIES Pvt. Ltd.</div>
             </div>
           </Link>
@@ -146,7 +149,6 @@ export function Header() {
           </button>
         </div>
       </nav>
-      <StockTicker />
     </>
   );
 }

@@ -190,6 +190,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           data-tracking-id="tk_24c2d6991c6f46d38381d73c9331e236"
           strategy="afterInteractive"
         />
+        <Script
+          type="module"
+          src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
